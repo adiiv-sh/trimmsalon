@@ -8,18 +8,21 @@
   <title>TRIMM SALON — A considered cut, in Lucknow</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --ink: #10211d;
-      --panel: #1d352e;
+      --ink: #0b1713;
+      --panel: #18352c;
       --paper: #f5f0e5;
-      --muted: #b5c6bb;
-      --gold: #e0bf78;
-      --line: rgba(228, 236, 221, .18);
+      --muted: #bec9c0;
+      --gold: #d8b66a;
+      --gold-bright: #f1cf87;
+      --burgundy: #5f1f2d;
+      --line: rgba(232, 207, 145, .18);
       --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
+      --display: "Cinzel", Georgia, serif;
+      --sans: "Manrope", Arial, sans-serif;
       --page: 1080px;
     }
 
@@ -27,7 +30,10 @@
     html { scroll-behavior: smooth; scroll-padding-top: 82px; }
     body {
       margin: 0;
-      background: var(--ink);
+      background:
+        radial-gradient(circle at 12% 20%, rgba(216, 182, 106, .035) 0 1px, transparent 1.5px) 0 0 / 22px 22px,
+        linear-gradient(135deg, rgba(95, 31, 45, .08), transparent 32%),
+        var(--ink);
       color: var(--paper);
       font: 15px/1.6 var(--sans);
       -webkit-font-smoothing: antialiased;
@@ -37,7 +43,8 @@
     .wrap { width: min(100% - 40px, var(--page)); margin-inline: auto; }
     .eyebrow {
       color: var(--gold);
-      font-size: 10px;
+      font-family: var(--sans);
+      font-size: 9px;
       font-weight: 700;
       letter-spacing: .22em;
       text-transform: uppercase;
@@ -45,20 +52,39 @@
     h1, h2, h3, p { margin-top: 0; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
     h2 { font-size: clamp(42px, 10vw, 66px); line-height: .96; letter-spacing: -.025em; }
-    .section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section {
+      position: relative;
+      padding: 78px 0;
+      border-top: 1px solid var(--line);
+    }
+    .section::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -95px;
+      top: 28px;
+      border: 1px solid rgba(216, 182, 106, .07);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(216, 182, 106, .018), 0 0 0 56px rgba(216, 182, 106, .012);
+      pointer-events: none;
+    }
     .section-intro { max-width: 520px; color: var(--muted); }
     .section-heading { margin-bottom: 30px; }
     .section-heading .eyebrow { margin-bottom: 10px; }
-    .section-heading h2 { margin-bottom: 12px; }
+    .section-heading h2 {
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
     .gold { color: var(--gold); }
 
     .topbar {
       position: sticky;
       z-index: 20;
       top: 0;
-      border-bottom: 1px solid var(--line);
-      background: rgba(16, 33, 29, .94);
-      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(216, 182, 106, .22);
+      background: rgba(11, 23, 19, .88);
+      backdrop-filter: blur(16px) saturate(130%);
     }
     .nav {
       min-height: 64px;
@@ -67,7 +93,7 @@
       align-items: center;
       gap: 16px;
     }
-    .wordmark { font-family: var(--serif); font-size: 25px; letter-spacing: .12em; }
+    .wordmark { font-family: var(--display); font-size: 22px; letter-spacing: .16em; }
     .wordmark span { color: var(--gold); }
     .nav-link {
       color: var(--muted);
@@ -87,8 +113,10 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 82% 45%, rgba(224, 191, 120, .16), transparent 35%),
-        linear-gradient(115deg, var(--ink) 52%, #24463b 100%);
+        linear-gradient(90deg, rgba(11, 23, 19, .97) 0%, rgba(11, 23, 19, .86) 48%, rgba(11, 23, 19, .35) 100%),
+        linear-gradient(rgba(11, 23, 19, .18), rgba(11, 23, 19, .5)),
+        url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=88") center 38% / cover,
+        #18352c;
     }
     .hero::after {
       content: "";
@@ -107,10 +135,11 @@
       max-width: 620px;
       margin: 18px 0 18px;
       font-size: clamp(64px, 15vw, 112px);
-      line-height: .79;
-      letter-spacing: -.045em;
+      line-height: .82;
+      letter-spacing: -.055em;
+      text-shadow: 0 10px 45px rgba(0, 0, 0, .38);
     }
-    .hero h1 em { color: var(--gold); font-weight: 400; }
+    .hero h1 em { color: var(--gold-bright); font-weight: 400; }
     .hero-lede { max-width: 390px; margin: 26px 0 30px; color: var(--muted); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .button {
@@ -147,6 +176,32 @@
       font: 500 clamp(54px, 11vw, 130px)/1 var(--serif);
       letter-spacing: -.08em;
     }
+    .hero-mark::before,
+    .hero-mark::after {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      border: 1px solid rgba(216, 182, 106, .38);
+      border-radius: 50%;
+      transform: rotate(18deg);
+    }
+    .hero-mark::after {
+      inset: 18%;
+      border-style: dotted;
+      border-color: rgba(241, 207, 135, .5);
+      transform: rotate(-24deg);
+    }
+    .hero-doodle {
+      position: absolute;
+      z-index: 2;
+      right: 5%;
+      bottom: 8%;
+      width: 150px;
+      height: 150px;
+      color: rgba(241, 207, 135, .62);
+      pointer-events: none;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .28));
+    }
 
     .story-grid { display: grid; gap: 32px; }
     .story-copy { max-width: 650px; color: var(--muted); }
@@ -158,7 +213,12 @@
     .fact-label { display: block; margin-bottom: 5px; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     .fact-value { font-size: 13px; }
 
-    .menu-section { background: #142923; }
+    .menu-section {
+      background:
+        radial-gradient(circle at 88% 8%, rgba(216, 182, 106, .09), transparent 18%),
+        linear-gradient(135deg, rgba(95, 31, 45, .09), transparent 38%),
+        #10251f;
+    }
     .menu-toolbar { margin: 26px 0 20px; }
     .category-tabs {
       display: flex;
@@ -233,13 +293,14 @@
       padding: 14px;
       border: 1px solid var(--line);
       background:
-        linear-gradient(145deg, transparent 38%, rgba(7, 18, 16, .72)),
-        radial-gradient(ellipse at 35% 22%, rgba(119, 164, 139, .26), transparent 44%),
+        linear-gradient(145deg, rgba(11, 23, 19, .05) 20%, rgba(7, 18, 16, .82)),
+        var(--tile-image) center / cover,
         #204039;
     }
-    .gallery-tile:nth-child(2) { min-height: 220px; background-color: #1c3833; }
-    .gallery-tile:nth-child(3) { min-height: 220px; background-color: #19312c; }
-    .gallery-tile:nth-child(4) { min-height: 175px; background-color: #24463b; }
+    .gallery-tile:nth-child(1) { --tile-image: url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=82"); }
+    .gallery-tile:nth-child(2) { --tile-image: url("https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=82"); min-height: 220px; }
+    .gallery-tile:nth-child(3) { --tile-image: url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=82"); min-height: 220px; }
+    .gallery-tile:nth-child(4) { --tile-image: url("https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=82"); min-height: 175px; }
     .gallery-tile::before {
       content: "";
       position: absolute;
@@ -247,11 +308,30 @@
       border: 1px solid rgba(224, 191, 120, .2);
       pointer-events: none;
     }
+    .gallery-tile::after {
+      content: "";
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      right: -34px;
+      top: -34px;
+      border: 1px solid rgba(241, 207, 135, .34);
+      border-radius: 50%;
+      box-shadow: 0 0 0 13px rgba(241, 207, 135, .035), 0 0 0 26px rgba(241, 207, 135, .025);
+      pointer-events: none;
+    }
     .gallery-caption { position: relative; z-index: 1; font: 500 21px/1 var(--serif); }
     .gallery-caption small { display: block; margin-top: 6px; color: var(--gold); font: 600 8px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
 
     .payment-layout { display: grid; gap: 14px; }
-    .payment-panel { padding: 23px 20px; border: 1px solid var(--line); background: var(--panel); }
+    .payment-panel {
+      position: relative;
+      padding: 23px 20px;
+      border: 1px solid rgba(216, 182, 106, .16);
+      background:
+        linear-gradient(145deg, rgba(216, 182, 106, .055), transparent 45%),
+        var(--panel);
+    }
     .payment-panel h3 { margin-bottom: 8px; color: var(--gold); font-size: 28px; }
     .payment-panel p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
     .payment-panel .pay-types { margin-top: 14px; color: var(--paper); font-size: 11px; letter-spacing: .08em; }
@@ -272,7 +352,9 @@
       padding: 29px 22px;
       overflow: hidden;
       border: 1px solid rgba(224, 191, 120, .46);
-      background: linear-gradient(120deg, #24483e, #182e28 70%);
+      background:
+        radial-gradient(circle at 82% 20%, rgba(216, 182, 106, .13), transparent 25%),
+        linear-gradient(120deg, #4a1e29 0%, #1a3930 58%, #10251f 100%);
     }
     .review-panel::after { content: "“"; position: absolute; top: -30px; right: 12px; color: rgba(224, 191, 120, .16); font: 200px/.9 var(--serif); }
     .stars { color: var(--gold); letter-spacing: .2em; }
@@ -280,7 +362,11 @@
     .review-panel p { max-width: 390px; color: var(--muted); font-size: 13px; }
     .review-link { position: relative; z-index: 1; }
 
-    .contact-section { background: #142923; }
+    .contact-section {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(216, 182, 106, .07), transparent 20%),
+        #11271f;
+    }
     .contact-grid { display: grid; max-width: 720px; gap: 30px; margin-inline: auto; }
     .contact-details { display: grid; gap: 0; border-top: 1px solid var(--line); }
     .contact-row { padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -308,6 +394,12 @@
     }
     @media (min-width: 960px) {
       .payment-layout { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 521px) and (max-width: 960px) {
+      .hero-copy { max-width: 530px; }
+      .hero h1 { font-size: clamp(62px, 11vw, 96px); }
+      .hero h1 em { display: block; }
+      .hero-mark { right: 0; width: min(30vw, 300px); opacity: .42; }
     }
     @media (max-width: 520px) {
       .wrap { width: min(100% - 32px, var(--page)); }
@@ -360,6 +452,13 @@
           <p class="hero-note">HAIR <span>·</span> GROOMING <span>·</span> SKIN</p>
         </div>
         <div class="hero-mark" aria-hidden="true">T.</div>
+        <svg class="hero-doodle" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+          <path d="M42 18c23 10 43 29 55 52M118 18c-23 10-43 29-55 52" stroke="currentColor" stroke-width="2"/>
+          <circle cx="38" cy="76" r="15" stroke="currentColor" stroke-width="2"/>
+          <circle cx="122" cy="76" r="15" stroke="currentColor" stroke-width="2"/>
+          <path d="M50 86c14 14 46 14 60 0M80 70c-5 28-5 48 0 72M70 142h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M24 116c18 11 94 11 112 0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+        </svg>
       </div>
     </section>
 
@@ -375,7 +474,7 @@
         <div class="facts" aria-label="Salon information">
           <div class="fact"><span class="fact-label">The address</span><span class="fact-value">6/704, Vikas Nagar<br>Lucknow</span></div>
           <div class="fact"><span class="fact-label">Appointments</span><span class="fact-value">Walk in or book<br>ahead on WhatsApp</span></div>
-          <div class="fact"><span class="fact-label">Opening hours</span><span class="fact-value">Please call to confirm<br>today's studio hours</span></div>
+          <div class="fact"><span class="fact-label">Opening hours</span><span class="fact-value">8:00 AM–1:30 PM<br>Tuesday closed</span></div>
           <div class="fact"><span class="fact-label">Payment</span><span class="fact-value">Cash and UPI<br>accepted at salon</span></div>
         </div>
       </div>
@@ -499,7 +598,7 @@
           <div class="stars" aria-label="Five stars">★★★★★</div>
           <h3 id="review-title">Enjoyed your visit? Tell Lucknow.</h3>
           <p>Your review helps someone nearby find their new favourite salon. We’d be grateful if you shared a few words.</p>
-          <a class="button review-link" href="YOUR_GOOGLE_REVIEW_LINK_HERE" target="_blank" rel="noopener">Rate it on Google ↗</a>
+          <a class="button review-link" href="https://www.google.com/maps/search/?api=1&amp;query=TRIMM+SALON+Vikas+Nagar+Lucknow" target="_blank" rel="noopener">Find TRIMM on Google ↗</a>
         </div>
       </div>
     </section>
