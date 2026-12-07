@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10211d">
+  <meta name="description" content="TRIMM SALON in Vikas Nagar, Lucknow. Haircuts, grooming, clean ups and facials. Call or book your visit on WhatsApp.">
+  <title>TRIMM SALON — A considered cut, in Lucknow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #10211d;
+      --panel: #1d352e;
+      --paper: #f5f0e5;
+      --muted: #b5c6bb;
+      --gold: #e0bf78;
+      --line: rgba(228, 236, 221, .18);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --page: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font: 15px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    .wrap { width: min(100% - 40px, var(--page)); margin-inline: auto; }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+    h2 { font-size: clamp(42px, 10vw, 66px); line-height: .96; letter-spacing: -.025em; }
+    .section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-intro { max-width: 520px; color: var(--muted); }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading .eyebrow { margin-bottom: 10px; }
+    .section-heading h2 { margin-bottom: 12px; }
+    .gold { color: var(--gold); }
+
+    .topbar {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 33, 29, .94);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      min-height: 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .wordmark { font-family: var(--serif); font-size: 25px; letter-spacing: .12em; }
+    .wordmark span { color: var(--gold); }
+    .nav-link {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-cta { color: var(--gold); }
+
+    .hero {
+      min-height: 660px;
+      padding: 82px 0 64px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 82% 45%, rgba(224, 191, 120, .16), transparent 35%),
+        linear-gradient(115deg, var(--ink) 52%, #24463b 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: max(4%, calc((100vw - var(--page)) / 2));
+      top: 13%;
+      width: min(35vw, 390px);
+      height: 74%;
+      border: 1px solid rgba(224, 191, 120, .3);
+      border-radius: 48% 48% 3px 3px;
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; width: 100%; }
+    .hero-copy { max-width: 650px; }
+    .hero h1 {
+      max-width: 620px;
+      margin: 18px 0 18px;
+      font-size: clamp(64px, 15vw, 112px);
+      line-height: .79;
+      letter-spacing: -.045em;
+    }
+    .hero h1 em { color: var(--gold); font-weight: 400; }
+    .hero-lede { max-width: 390px; margin: 26px 0 30px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      min-height: 48px;
+      padding: 0 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .button:hover { background: transparent; color: var(--gold); transform: translateY(-2px); }
+    .button-quiet { background: transparent; color: var(--paper); border-color: var(--line); }
+    .button-quiet:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-note { margin: 42px 0 0; color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+    .hero-note span { color: var(--gold); padding-inline: 8px; }
+    .hero-mark {
+      position: absolute;
+      right: 3%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(33vw, 355px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      color: rgba(224, 191, 120, .82);
+      font: 500 clamp(54px, 11vw, 130px)/1 var(--serif);
+      letter-spacing: -.08em;
+    }
+
+    .story-grid { display: grid; gap: 32px; }
+    .story-copy { max-width: 650px; color: var(--muted); }
+    .story-copy strong { color: var(--paper); font-weight: 500; }
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
+    .fact { padding: 19px 12px 19px 0; border-bottom: 1px solid var(--line); }
+    .fact:nth-child(odd) { border-right: 1px solid var(--line); }
+    .fact:nth-child(even) { padding-left: 18px; }
+    .fact-label { display: block; margin-bottom: 5px; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .fact-value { font-size: 13px; }
+
+    .menu-section { background: #142923; }
+    .menu-toolbar { margin: 26px 0 20px; }
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+    .category-tab {
+      min-height: 40px;
+      flex: 0 0 auto;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .category-tab[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+    .service-list { border-top: 1px solid var(--line); }
+    .service {
+      min-height: 80px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      animation: reveal .25s ease both;
+    }
+    @keyframes reveal { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .service-name { margin: 0 0 3px; font: 500 23px/1.05 var(--serif); }
+    .service-category { color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .service-right { display: flex; align-items: center; gap: 15px; }
+    .price { color: var(--gold); white-space: nowrap; font-size: 14px; font-weight: 600; }
+    .book-service {
+      min-width: 56px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      border: 1px solid var(--line);
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: background .2s, border-color .2s;
+    }
+    .book-service:hover { border-color: var(--gold); background: rgba(224, 191, 120, .12); }
+    .menu-footnote {
+      margin: 24px 0 0;
+      padding: 16px;
+      border-left: 2px solid var(--gold);
+      background: rgba(224, 191, 120, .09);
+      color: var(--paper);
+      font-size: 13px;
+    }
+
+    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gallery-tile {
+      min-height: 175px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(145deg, transparent 38%, rgba(7, 18, 16, .72)),
+        radial-gradient(ellipse at 35% 22%, rgba(119, 164, 139, .26), transparent 44%),
+        #204039;
+    }
+    .gallery-tile:nth-child(2) { min-height: 220px; background-color: #1c3833; }
+    .gallery-tile:nth-child(3) { min-height: 220px; background-color: #19312c; }
+    .gallery-tile:nth-child(4) { min-height: 175px; background-color: #24463b; }
+    .gallery-tile::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(224, 191, 120, .2);
+      pointer-events: none;
+    }
+    .gallery-caption { position: relative; z-index: 1; font: 500 21px/1 var(--serif); }
+    .gallery-caption small { display: block; margin-top: 6px; color: var(--gold); font: 600 8px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+
+    .payment-layout { display: grid; gap: 14px; }
+    .payment-panel { padding: 23px 20px; border: 1px solid var(--line); background: var(--panel); }
+    .payment-panel h3 { margin-bottom: 8px; color: var(--gold); font-size: 28px; }
+    .payment-panel p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+    .payment-panel .pay-types { margin-top: 14px; color: var(--paper); font-size: 11px; letter-spacing: .08em; }
+    .payment-panel .button { margin-top: 18px; }
+    .upi-qr { width: 168px; height: 168px; margin: 18px auto 0; padding: 8px; background: #fff; }
+    .upi-qr svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+    .upi-qr svg path { visibility: hidden; }
+    .upi-qr svg.qr-ready path { visibility: visible; }
+    .upi-details { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+    .upi-id { padding: 8px 10px; border: 1px solid var(--line); color: var(--paper); font-size: 13px; user-select: all; }
+    .copy-upi { min-height: 38px; padding: 0 12px; border: 1px solid var(--gold); background: transparent; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+    .copy-upi:hover { background: rgba(224, 191, 120, .12); }
+    .copy-status { flex-basis: 100%; min-height: 18px; color: var(--muted); font-size: 11px; }
+    .upi-pay-link { display: inline-block; margin-top: 14px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; }
+    .payment-foot { margin: 18px 0 0; color: var(--muted); font-size: 11px; }
+    .review-panel {
+      position: relative;
+      padding: 29px 22px;
+      overflow: hidden;
+      border: 1px solid rgba(224, 191, 120, .46);
+      background: linear-gradient(120deg, #24483e, #182e28 70%);
+    }
+    .review-panel::after { content: "“"; position: absolute; top: -30px; right: 12px; color: rgba(224, 191, 120, .16); font: 200px/.9 var(--serif); }
+    .stars { color: var(--gold); letter-spacing: .2em; }
+    .review-panel h3 { max-width: 370px; margin: 11px 0 9px; font-size: 34px; line-height: 1; }
+    .review-panel p { max-width: 390px; color: var(--muted); font-size: 13px; }
+    .review-link { position: relative; z-index: 1; }
+
+    .contact-section { background: #142923; }
+    .contact-grid { display: grid; max-width: 720px; gap: 30px; margin-inline: auto; }
+    .contact-details { display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .contact-row { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .contact-label { display: block; margin-bottom: 5px; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .contact-value { font-size: 14px; }
+    .contact-phones { display: flex; flex-wrap: wrap; gap: 14px; }
+    .contact-phones a { text-decoration: underline; text-decoration-color: rgba(224, 191, 120, .5); text-underline-offset: 4px; }
+    .footer { padding: 24px 0; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .icon { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    [hidden] { display: none !important; }
+
+    @media (min-width: 700px) {
+      .wrap { width: min(100% - 64px, var(--page)); }
+      .hero { min-height: 720px; padding-block: 100px; }
+      .story-grid { grid-template-columns: 1fr .8fr; align-items: end; gap: 70px; }
+      .service-right { gap: 24px; }
+      .gallery-grid { grid-template-columns: 1.1fr .9fr .9fr 1.1fr; align-items: center; gap: 14px; }
+      .gallery-tile, .gallery-tile:nth-child(2), .gallery-tile:nth-child(3), .gallery-tile:nth-child(4) { min-height: 260px; }
+      .gallery-tile:nth-child(even) { min-height: 320px; }
+      .payment-layout { grid-template-columns: 1fr 1fr; }
+      .payment-panel { padding: 30px; }
+      .review-panel { grid-column: 1 / -1; padding: 38px; }
+      .footer { padding-bottom: 32px; }
+    }
+    @media (min-width: 960px) {
+      .payment-layout { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 32px, var(--page)); }
+      .nav-links .nav-link:not(.nav-cta) { display: none; }
+      .hero { min-height: 620px; padding-top: 76px; }
+      .hero::after { right: -17%; top: 19%; width: 54vw; height: 60%; opacity: .55; }
+      .hero-mark { right: -7%; top: 56%; opacity: .42; }
+      .hero-copy { position: relative; z-index: 2; }
+      .hero-lede { max-width: 310px; }
+      .hero-note { max-width: 250px; line-height: 1.9; }
+      .section { padding: 62px 0; }
+      .service { min-height: 76px; }
+      .service-name { font-size: 21px; }
+      .service-right { gap: 9px; }
+      .price { font-size: 13px; }
+      .gallery-tile { min-height: 150px; }
+      .gallery-tile:nth-child(2), .gallery-tile:nth-child(3) { min-height: 185px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="TRIMM SALON home">TRIMM<span>.</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#visit">Find us</a>
+        <a class="nav-link nav-cta" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book a visit ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">TRIMM SALON · VIKAS NAGAR, LUCKNOW</div>
+          <h1>A finer<br>kind of <em>grooming.</em></h1>
+          <p class="hero-lede">Good grooming is never loud. Just considered cuts, skilled hands, and a little time set aside for yourself.</p>
+          <div class="actions">
+            <a class="button" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.5 7.3L4 20l1.2-3.4A8.4 8.4 0 1 1 20 11.5Z"/><path d="M9 8.5c.3 2 2 3.8 4 4.3"/></svg>
+              Book on WhatsApp
+            </a>
+            <a class="button button-quiet" href="#services">Explore the menu</a>
+          </div>
+          <p class="hero-note">HAIR <span>·</span> GROOMING <span>·</span> SKIN</p>
+        </div>
+        <div class="hero-mark" aria-hidden="true">T.</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="story-title">
+      <div class="wrap story-grid">
+        <div>
+          <div class="section-heading">
+            <div class="eyebrow">A PLACE FOR THE DETAILS</div>
+            <h2 id="story-title">The art is<br>in the <span class="gold">finish.</span></h2>
+          </div>
+          <p class="story-copy">At TRIMM, a visit is kept simple: <strong>attentive service, familiar faces, and the right finish for you.</strong> From a clean, precise haircut to a restorative facial, our team makes room for the details that matter.</p>
+        </div>
+        <div class="facts" aria-label="Salon information">
+          <div class="fact"><span class="fact-label">The address</span><span class="fact-value">6/704, Vikas Nagar<br>Lucknow</span></div>
+          <div class="fact"><span class="fact-label">Appointments</span><span class="fact-value">Walk in or book<br>ahead on WhatsApp</span></div>
+          <div class="fact"><span class="fact-label">Opening hours</span><span class="fact-value">Please call to confirm<br>today's studio hours</span></div>
+          <div class="fact"><span class="fact-label">Payment</span><span class="fact-value">Cash and UPI<br>accepted at salon</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="services" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">THE SERVICE MENU</div>
+          <h2 id="menu-title">A little <span class="gold">refinement.</span></h2>
+          <p class="section-intro">Clear prices, thoughtful care. Choose a service to book it directly on WhatsApp.</p>
+        </div>
+        <div class="menu-toolbar">
+          <div class="category-tabs" role="group" aria-label="Filter services">
+            <button class="category-tab" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="category-tab" type="button" data-filter="hair" aria-pressed="false">Hair</button>
+            <button class="category-tab" type="button" data-filter="grooming" aria-pressed="false">Grooming</button>
+            <button class="category-tab" type="button" data-filter="dtn-hand" aria-pressed="false">DTN &amp; Hand</button>
+            <button class="category-tab" type="button" data-filter="clean-up" aria-pressed="false">Clean Up</button>
+            <button class="category-tab" type="button" data-filter="face-care" aria-pressed="false">Face Care</button>
+            <button class="category-tab" type="button" data-filter="facial" aria-pressed="false">Facial</button>
+            <button class="category-tab" type="button" data-filter="others" aria-pressed="false">Others</button>
+          </div>
+        </div>
+        <div class="service-list" id="service-list" aria-live="polite">
+          <article class="service" data-category="hair"><div><h3 class="service-name">Haircut</h3><span class="service-category">Hair</span></div><div class="service-right"><span class="price">₹70</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20a%20Haircut%20(₹70)." target="_blank" rel="noopener" aria-label="Book Haircut on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="hair"><div><h3 class="service-name">Hair Styling</h3><span class="service-category">Hair</span></div><div class="service-right"><span class="price">₹99</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Hair%20Styling%20(₹99)." target="_blank" rel="noopener" aria-label="Book Hair Styling on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="hair"><div><h3 class="service-name">Head Massage</h3><span class="service-category">Hair</span></div><div class="service-right"><span class="price">₹150</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Head%20Massage%20(₹150)." target="_blank" rel="noopener" aria-label="Book Head Massage on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="hair"><div><h3 class="service-name">Hair Colour L’ORÉAL Innova</h3><span class="service-category">Hair</span></div><div class="service-right"><span class="price">₹600</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Hair%20Colour%20L%27OREAL%20Innova%20(₹600)." target="_blank" rel="noopener" aria-label="Book Hair Colour L’ORÉAL Innova on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="hair"><div><h3 class="service-name">Hair Colour Streax</h3><span class="service-category">Hair</span></div><div class="service-right"><span class="price">₹300</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Hair%20Colour%20Streax%20(₹300)." target="_blank" rel="noopener" aria-label="Book Hair Colour Streax on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="hair"><div><h3 class="service-name">Fruit Vinegar Hair Colour</h3><span class="service-category">Hair</span></div><div class="service-right"><span class="price">₹250</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Fruit%20Vinegar%20Hair%20Colour%20(₹250)." target="_blank" rel="noopener" aria-label="Book Fruit Vinegar Hair Colour on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="hair"><div><h3 class="service-name">Hair Straightening</h3><span class="service-category">Hair</span></div><div class="service-right"><span class="price">₹2000</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Hair%20Straightening%20(₹2000)." target="_blank" rel="noopener" aria-label="Book Hair Straightening on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="grooming"><div><h3 class="service-name">Shaving</h3><span class="service-category">Grooming</span></div><div class="service-right"><span class="price">₹50</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Shaving%20(₹50)." target="_blank" rel="noopener" aria-label="Book Shaving on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="grooming"><div><h3 class="service-name">Beard Styling</h3><span class="service-category">Grooming</span></div><div class="service-right"><span class="price">₹50</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Beard%20Styling%20(₹50)." target="_blank" rel="noopener" aria-label="Book Beard Styling on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="dtn-hand"><div><h3 class="service-name">O3+</h3><span class="service-category">DTN</span></div><div class="service-right"><span class="price">₹300</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20DTN%20O3%2B%20(₹300)." target="_blank" rel="noopener" aria-label="Book DTN O3+ on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="dtn-hand"><div><h3 class="service-name">Sara</h3><span class="service-category">DTN</span></div><div class="service-right"><span class="price">₹200</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20DTN%20Sara%20(₹200)." target="_blank" rel="noopener" aria-label="Book DTN Sara on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="dtn-hand"><div><h3 class="service-name">DTN O3+</h3><span class="service-category">Hand</span></div><div class="service-right"><span class="price">₹699</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Hand%20DTN%20O3%2B%20(₹699)." target="_blank" rel="noopener" aria-label="Book Hand DTN O3+ on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="dtn-hand"><div><h3 class="service-name">DTN Sara</h3><span class="service-category">Hand</span></div><div class="service-right"><span class="price">₹500</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Hand%20DTN%20Sara%20(₹500)." target="_blank" rel="noopener" aria-label="Book Hand DTN Sara on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="clean-up"><div><h3 class="service-name">Aroma Gold</h3><span class="service-category">Clean Up</span></div><div class="service-right"><span class="price">₹500</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Aroma%20Gold%20Clean%20Up%20(₹500)." target="_blank" rel="noopener" aria-label="Book Aroma Gold Clean Up on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="clean-up"><div><h3 class="service-name">Aroma Magic</h3><span class="service-category">Clean Up</span></div><div class="service-right"><span class="price">₹700</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Aroma%20Magic%20Clean%20Up%20(₹700)." target="_blank" rel="noopener" aria-label="Book Aroma Magic Clean Up on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="clean-up"><div><h3 class="service-name">Fruit</h3><span class="service-category">Clean Up</span></div><div class="service-right"><span class="price">₹600</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Fruit%20Clean%20Up%20(₹600)." target="_blank" rel="noopener" aria-label="Book Fruit Clean Up on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="clean-up"><div><h3 class="service-name">Raga</h3><span class="service-category">Clean Up</span></div><div class="service-right"><span class="price">₹600</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Raga%20Clean%20Up%20(₹600)." target="_blank" rel="noopener" aria-label="Book Raga Clean Up on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="clean-up"><div><h3 class="service-name">Aroma Aina</h3><span class="service-category">Clean Up</span></div><div class="service-right"><span class="price">₹500</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Aroma%20Aina%20Clean%20Up%20(₹500)." target="_blank" rel="noopener" aria-label="Book Aroma Aina Clean Up on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="clean-up"><div><h3 class="service-name">Normal</h3><span class="service-category">Clean Up</span></div><div class="service-right"><span class="price">₹400</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Normal%20Clean%20Up%20(₹400)." target="_blank" rel="noopener" aria-label="Book Normal Clean Up on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="face-care"><div><h3 class="service-name">Face Scrub Advance</h3><span class="service-category">Face Care</span></div><div class="service-right"><span class="price">₹300</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Face%20Scrub%20Advance%20(₹300)." target="_blank" rel="noopener" aria-label="Book Face Scrub Advance on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="face-care"><div><h3 class="service-name">Scrub Normal</h3><span class="service-category">Face Care</span></div><div class="service-right"><span class="price">₹200</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Scrub%20Normal%20(₹200)." target="_blank" rel="noopener" aria-label="Book Scrub Normal on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="face-care"><div><h3 class="service-name">Face Massage Cream</h3><span class="service-category">Face Care</span></div><div class="service-right"><span class="price">₹300</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Face%20Massage%20Cream%20(₹300)." target="_blank" rel="noopener" aria-label="Book Face Massage Cream on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="face-care"><div><h3 class="service-name">Normal Face Massage</h3><span class="service-category">Face Care</span></div><div class="service-right"><span class="price">₹200</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Normal%20Face%20Massage%20(₹200)." target="_blank" rel="noopener" aria-label="Book Normal Face Massage on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="facial"><div><h3 class="service-name">Korean Facial</h3><span class="service-category">Facial</span></div><div class="service-right"><span class="price">₹2500</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Korean%20Facial%20(₹2500)." target="_blank" rel="noopener" aria-label="Book Korean Facial on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="facial"><div><h3 class="service-name">O3+</h3><span class="service-category">Facial</span></div><div class="service-right"><span class="price">₹1999</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20O3%2B%20Facial%20(₹1999)." target="_blank" rel="noopener" aria-label="Book O3+ Facial on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="facial"><div><h3 class="service-name">Natural Advance Gold</h3><span class="service-category">Facial</span></div><div class="service-right"><span class="price">₹1200</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Natural%20Advance%20Gold%20Facial%20(₹1200)." target="_blank" rel="noopener" aria-label="Book Natural Advance Gold Facial on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="facial"><div><h3 class="service-name">Lotus</h3><span class="service-category">Facial</span></div><div class="service-right"><span class="price">₹1100</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Lotus%20Facial%20(₹1100)." target="_blank" rel="noopener" aria-label="Book Lotus Facial on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="facial"><div><h3 class="service-name">Aroma Magic Gold</h3><span class="service-category">Facial</span></div><div class="service-right"><span class="price">₹900</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Aroma%20Magic%20Gold%20Facial%20(₹900)." target="_blank" rel="noopener" aria-label="Book Aroma Magic Gold Facial on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="others"><div><h3 class="service-name">Threading</h3><span class="service-category">Others</span></div><div class="service-right"><span class="price">₹30</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Threading%20(₹30)." target="_blank" rel="noopener" aria-label="Book Threading on WhatsApp">Book</a></div></article>
+          <article class="service" data-category="others"><div><h3 class="service-name">Face Bags/Pack</h3><span class="service-category">Others</span></div><div class="service-right"><span class="price">₹50</span><a class="book-service" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20Face%20Bags%2FPack%20(₹50)." target="_blank" rel="noopener" aria-label="Book Face Bags/Pack on WhatsApp">Book</a></div></article>
+        </div>
+        <p class="menu-footnote"><strong>If you bring your own Hair Colour, application charge will be ₹100/- only.</strong></p>
+      </div>
+    </section>
+
+    <section class="section" id="lookbook" aria-labelledby="lookbook-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">THE LOOKBOOK</div>
+          <h2 id="lookbook-title">Made in the <span class="gold">chair.</span></h2>
+          <p class="section-intro">A glimpse of the craft, the space, and the small details of a good visit.</p>
+        </div>
+        <div class="gallery-grid" aria-label="TRIMM SALON lookbook">
+          <!-- Replace each styled tile with an owner-provided salon photo when available. -->
+          <div class="gallery-tile"><div class="gallery-caption">The cut<small>Precision, made personal</small></div></div>
+          <div class="gallery-tile"><div class="gallery-caption">The finish<small>Details that stay with you</small></div></div>
+          <div class="gallery-tile"><div class="gallery-caption">The ritual<small>A moment to reset</small></div></div>
+          <div class="gallery-tile"><div class="gallery-caption">The studio<small>Vikas Nagar, Lucknow</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="payment" aria-labelledby="payment-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">A SIMPLE CHECKOUT</div>
+          <h2 id="payment-title">Payment, <span class="gold">your way.</span></h2>
+        </div>
+        <div class="payment-layout">
+          <article class="payment-panel">
+            <h3>At the salon</h3>
+            <p>Settle your bill after your service. Cash and UPI are accepted at the salon.</p>
+            <p class="pay-types">CASH <span class="gold">·</span> UPI</p>
+          </article>
+          <article class="payment-panel">
+            <h3>Reserve a slot</h3>
+            <p>Share your preferred service and time on WhatsApp. We’ll confirm availability before your visit.</p>
+            <a class="button" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20reserve%20a%20slot." target="_blank" rel="noopener">Reserve on WhatsApp</a>
+          </article>
+          <article class="payment-panel">
+            <h3>Pay online</h3>
+            <p>Scan the QR or open your UPI app to pay the agreed advance. Enter the amount in your app before confirming.</p>
+            <p class="pay-types">GPay <span class="gold">·</span> PhonePe <span class="gold">·</span> Paytm</p>
+            <div class="upi-qr">
+              <svg viewBox="0 0 41 41" role="img" aria-label="UPI payment QR code for TRIMM SALON">
+                <rect width="41" height="41" fill="#fff"/>
+                <path fill="#10211d"/>
+              </svg>
+            </div>
+            <div class="upi-details">
+              <span class="upi-id" id="salon-upi-id">q087892218@ybl</span>
+              <button class="copy-upi" id="copy-upi" type="button">Copy UPI ID</button>
+              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <a class="upi-pay-link" href="upi://pay?pa=q087892218%40ybl&amp;pn=TRIMM%20SALON&amp;cu=INR">Open in a UPI app ↗</a>
+          </article>
+        </div>
+        <p class="payment-foot">For your security, confirm payment details with the salon before sending an advance.</p>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="review-title">
+      <div class="wrap">
+        <div class="review-panel">
+          <div class="eyebrow">A GOOD VISIT, PASSED ON</div>
+          <div class="stars" aria-label="Five stars">★★★★★</div>
+          <h3 id="review-title">Enjoyed your visit? Tell Lucknow.</h3>
+          <p>Your review helps someone nearby find their new favourite salon. We’d be grateful if you shared a few words.</p>
+          <a class="button review-link" href="YOUR_GOOGLE_REVIEW_LINK_HERE" target="_blank" rel="noopener">Rate it on Google ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="visit" aria-labelledby="visit-title">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-heading">
+            <div class="eyebrow">COME BY</div>
+            <h2 id="visit-title">Your chair<br>is <span class="gold">waiting.</span></h2>
+          </div>
+          <div class="contact-details">
+            <div class="contact-row"><span class="contact-label">Find us</span><a class="contact-value" href="https://maps.google.com/?q=6%2F704%2C+Vikas+Nagar%2C+Lucknow" target="_blank" rel="noopener">6/704, Vikas Nagar, Lucknow ↗</a></div>
+            <div class="contact-row"><span class="contact-label">Call the salon</span><div class="contact-phones"><a class="contact-value" href="tel:+919140093278">9140093278</a><a class="contact-value" href="tel:+919651164837">9651164837</a></div></div>
+            <div class="contact-row"><span class="contact-label">Book on WhatsApp</span><a class="contact-value" href="https://wa.me/919140093278?text=Hello%20TRIMM%20SALON%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Message TRIMM SALON ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><span>TRIMM SALON · LUCKNOW</span><span>GOOD GROOMING, CONSIDERED.</span></div>
+  </footer>
+
+  <script>
+    (function () {
+      function createUpiQrPath() {
+        var payload = "upi://pay?pa=q087892218@ybl&pn=TRIMM%20SALON&cu=INR";
+        var bytes = Array.from(payload, function (character) { return character.charCodeAt(0); });
+        var bits = [];
+
+        function appendBits(value, length) {
+          for (var i = length - 1; i >= 0; i--) bits.push((value >>> i) & 1);
+        }
+
+        appendBits(4, 4);
+        appendBits(bytes.length, 8);
+        bytes.forEach(function (byte) { appendBits(byte, 8); });
+        for (var terminator = 0; terminator < Math.min(4, 640 - bits.length); terminator++) bits.push(0);
+        while (bits.length % 8) bits.push(0);
+
+        var data = [];
+        for (var bit = 0; bit < bits.length; bit += 8) {
+          data.push(bits.slice(bit, bit + 8).reduce(function (value, next) { return (value << 1) | next; }, 0));
+        }
+        for (var pad = 0; data.length < 80; pad++) data.push(pad % 2 ? 0x11 : 0xec);
+
+        var exp = new Array(512);
+        var log = new Array(256);
+        var value = 1;
+        for (var exponent = 0; exponent < 255; exponent++) {
+          exp[exponent] = value;
+          log[value] = exponent;
+          value <<= 1;
+          if (value & 0x100) value ^= 0x11d;
+        }
+        for (var repeated = 255; repeated < 512; repeated++) exp[repeated] = exp[repeated - 255];
+
+        function multiply(left, right) {
+          return left && right ? exp[log[left] + log[right]] : 0;
+        }
+
+        var generator = [1];
+        for (var root = 0; root < 20; root++) {
+          var nextGenerator = new Array(generator.length + 1).fill(0);
+          generator.forEach(function (coefficient, index) {
+            nextGenerator[index] ^= coefficient;
+            nextGenerator[index + 1] ^= multiply(coefficient, exp[root]);
+          });
+          generator = nextGenerator;
+        }
+
+        var remainder = data.concat(new Array(20).fill(0));
+        for (var codeword = 0; codeword < 80; codeword++) {
+          var factor = remainder[codeword];
+          if (factor) generator.forEach(function (coefficient, index) {
+            remainder[codeword + index] ^= multiply(coefficient, factor);
+          });
+        }
+
+        var codewords = data.concat(remainder.slice(80));
+        var size = 33;
+        var matrix = Array.from({ length: size }, function () { return new Array(size).fill(false); });
+        var reserved = Array.from({ length: size }, function () { return new Array(size).fill(false); });
+
+        function setFunctionModule(x, y, dark) {
+          matrix[y][x] = !!dark;
+          reserved[y][x] = true;
+        }
+
+        [[3, 3], [29, 3], [3, 29]].forEach(function (center) {
+          for (var dy = -4; dy <= 4; dy++) {
+            for (var dx = -4; dx <= 4; dx++) {
+              var x = center[0] + dx;
+              var y = center[1] + dy;
+              if (x >= 0 && y >= 0 && x < size && y < size) {
+                var distance = Math.max(Math.abs(dx), Math.abs(dy));
+                setFunctionModule(x, y, distance <= 3 && distance !== 2);
+              }
+            }
+          }
+        });
+
+        for (var timing = 8; timing < 25; timing++) {
+          if (!reserved[6][timing]) setFunctionModule(timing, 6, timing % 2 === 0);
+          if (!reserved[timing][6]) setFunctionModule(6, timing, timing % 2 === 0);
+        }
+        for (var alignY = -2; alignY <= 2; alignY++) {
+          for (var alignX = -2; alignX <= 2; alignX++) {
+            var alignDistance = Math.max(Math.abs(alignX), Math.abs(alignY));
+            setFunctionModule(26 + alignX, 26 + alignY, alignDistance === 2 || alignDistance === 0);
+          }
+        }
+
+        var formatRemainder = 8 << 10;
+        for (var formatBit = 14; formatBit >= 10; formatBit--) {
+          if ((formatRemainder >>> formatBit) & 1) formatRemainder ^= 0x537 << (formatBit - 10);
+        }
+        var format = ((8 << 10) | formatRemainder) ^ 0x5412;
+        function formatValue(index) { return (format >>> index) & 1; }
+        for (var firstFormat = 0; firstFormat <= 5; firstFormat++) setFunctionModule(8, firstFormat, formatValue(firstFormat));
+        setFunctionModule(8, 7, formatValue(6));
+        setFunctionModule(8, 8, formatValue(7));
+        setFunctionModule(7, 8, formatValue(8));
+        for (var remainingFormat = 9; remainingFormat < 15; remainingFormat++) {
+          setFunctionModule(14 - remainingFormat, 8, formatValue(remainingFormat));
+        }
+        for (var otherFormat = 0; otherFormat < 8; otherFormat++) {
+          setFunctionModule(size - 1 - otherFormat, 8, formatValue(otherFormat));
+        }
+        for (var bottomFormat = 8; bottomFormat < 15; bottomFormat++) {
+          setFunctionModule(8, size - 15 + bottomFormat, formatValue(bottomFormat));
+        }
+        setFunctionModule(8, size - 8, true);
+
+        var dataBits = [];
+        codewords.forEach(function (byte) {
+          for (var shift = 7; shift >= 0; shift--) dataBits.push((byte >>> shift) & 1);
+        });
+        var dataIndex = 0;
+        for (var right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          var upward = ((right + 1) & 2) === 0;
+          for (var vertical = 0; vertical < size; vertical++) {
+            var row = upward ? size - 1 - vertical : vertical;
+            for (var side = 0; side < 2; side++) {
+              var column = right - side;
+              if (!reserved[row][column]) {
+                var dark = dataIndex < dataBits.length ? dataBits[dataIndex++] : 0;
+                if ((column + row) % 2 === 0) dark ^= 1;
+                matrix[row][column] = !!dark;
+                reserved[row][column] = true;
+              }
+            }
+          }
+        }
+
+        var path = [];
+        for (var rowIndex = 0; rowIndex < size; rowIndex++) {
+          for (var columnIndex = 0; columnIndex < size;) {
+            if (!matrix[rowIndex][columnIndex]) { columnIndex++; continue; }
+            var end = columnIndex + 1;
+            while (end < size && matrix[rowIndex][end]) end++;
+            var run = end - columnIndex;
+            path.push("M" + (columnIndex + 4) + " " + (rowIndex + 4) + "h" + run + "v1h-" + run + "z");
+            columnIndex = end;
+          }
+        }
+        return path.join("");
+      }
+
+      var qrSvg = document.querySelector(".upi-qr svg");
+      qrSvg.querySelector("path").setAttribute("d", createUpiQrPath());
+      qrSvg.classList.add("qr-ready");
+      var tabs = document.querySelectorAll(".category-tab");
+      var services = document.querySelectorAll(".service");
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var filter = tab.getAttribute("data-filter");
+          tabs.forEach(function (item) {
+            item.setAttribute("aria-pressed", item === tab ? "true" : "false");
+          });
+          services.forEach(function (service) {
+            service.hidden = filter !== "all" && service.getAttribute("data-category") !== filter;
+          });
+        });
+      });
+
+      var copyButton = document.getElementById("copy-upi");
+      var upiId = document.getElementById("salon-upi-id").textContent;
+      var copyStatus = document.getElementById("copy-status");
+
+      function copyUpiId() {
+        var fallback = document.createElement("textarea");
+        fallback.value = upiId;
+        fallback.setAttribute("readonly", "");
+        fallback.style.position = "fixed";
+        fallback.style.opacity = "0";
+        document.body.appendChild(fallback);
+        fallback.select();
+        var copied = document.execCommand("copy");
+        document.body.removeChild(fallback);
+        copyStatus.textContent = copied ? "UPI ID copied." : "Could not copy. Select the UPI ID above to copy it.";
+      }
+
+      copyButton.addEventListener("click", function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(upiId).then(function () {
+            copyStatus.textContent = "UPI ID copied.";
+          }).catch(copyUpiId);
+        } else {
+          copyUpiId();
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
